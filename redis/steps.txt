@@ -1,14 +1,16 @@
 # Create Redis
 docker volume create media-redis-data
 docker run -d --name redis --network media-tools-network --restart unless-stopped -v media-redis-data:/data redis:7-alpine redis-server --appendonly yes --appendfsync everysec --requirepass 'Redis123!'
+docker run -d   --name redis   --network media-tools-network   --restart unless-stopped   -p 6379:6379   redis:7-alpine   redis-server --requirepass 'Redis123!'
 
+This works
 docker run -d --name redis --network media-tools-network --restart unless-stopped -p 6379:6379 -v media-redis-data:/data redis:7-alpine redis-server --appendonly yes --appendfsync everysec --requirepass 'Redis123!'
 
 # Redis Dashboard
 docker volume create redisinsight-data
 docker run -d --name redisinsight --network media-tools-network --restart unless-stopped -p 5540:5540 -v redisinsight-data:/data redis/redisinsight:latest
 
-docker run -d   --name redis   --network media-tools-network   --restart unless-stopped   -p 6379:6379   redis:7-alpine   redis-server --requirepass 'Redis123!'
+
 docker exec redis redis-cli -a 'Redis123!' PING
 
 =======================================================================================================
