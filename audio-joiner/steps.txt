@@ -4,3 +4,8 @@ docker exec audio-joiner python -c 'import redis_cache_hooks; print("Redis cache
 
 # Enable Redis
 docker exec audio-joiner python -c "import redis,os; r=redis.Redis(host=os.getenv('REDIS_HOST'),port=int(os.getenv('REDIS_PORT')),db=int(os.getenv('REDIS_DB')),password=os.getenv('REDIS_PASSWORD')); print('Redis:',r.ping()); print('Keys:',r.keys('*'))"
+
+docker exec audio-joiner python -c "from redis_cache import cache_key,cache_set; k=cache_key('audio-joiner',b'test-audio',{'format':'mp3'}); print('Key:',k); print('Saved:',cache_set(k,b'test-output'))"
+
+# Check it
+docker exec redis redis-cli -a 'Redis123!' KEYS '*'
