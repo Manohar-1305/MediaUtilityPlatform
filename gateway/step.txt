@@ -15,3 +15,32 @@ ipconfig /flushdns
 127.0.0.1 pdf-converter
 127.0.0.1 pdf-combiner
 127.0.0.1 user
+
+Connect to MySQL:
+docker exec -it media-tools-mysql mysql -u media_user -p media_tools
+
+
+Run these SQL commands:
+
+1. Check connected user
+SELECT USER(), CURRENT_USER(), DATABASE();
+
+
+2. Check user permissions
+SHOW GRANTS;
+
+
+3. List all tables
+SHOW TABLES;
+
+
+4. Check all suggestions
+SELECT * FROM suggestions ORDER BY created_at DESC;
+
+
+5. Check total suggestions
+SELECT COUNT(*) AS total_suggestions FROM suggestions;
+
+
+6. Check table structure
+DESCRIBE suggestions;
