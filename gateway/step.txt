@@ -7,6 +7,19 @@ Output:
 
 notepad C:\Windows\System32\drivers\etc\hosts
 
+# Create Network
+docker network create media-tools-network 2>/dev/null || true
+
+# Gateway v1
+docker build -t media-tools-gateway:v1 . && docker rm -f media-tools-gateway 2>/dev/null || true && docker run -d --name media-tools-gateway --network media-tools-network --restart unless-stopped -p 5000:5000 --env-file .env media-tools-gateway:v1
+
+# Tag Docker image
+docker tag media-tools-gateway:v1 manoharshetty507/media-tools-gateway:v1
+
+# Push to Docker Hub
+docker push manoharshetty507/media-tools-gateway:v1
+
+
 ipconfig /flushdns
 
 127.0.0.1 audio-cutter
