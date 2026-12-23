@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: facebook-downloader
+  namespace: media-tools
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: facebook-downloader
+  template:
+    metadata:
+      labels:
+        app: facebook-downloader
+    spec:
+      containers:
+        - name: facebook-downloader
+          image: manoharshetty507/facebook-downloader:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 5018
+              protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: facebook-downloader
+  namespace: media-tools
+spec:
+  type: ClusterIP
+  selector:
+    app: facebook-downloader
+  ports:
+    - name: http
+      port: 5018
+      targetPort: http
+      protocol: TCP
