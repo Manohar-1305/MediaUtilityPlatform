@@ -1,3 +1,4 @@
+from flask import Flask, jsonify, request, send_file, render_template
 import hashlib
 import io
 import json
@@ -17,6 +18,9 @@ logging.basicConfig(level=logging.INFO)
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024
 
+@app.get("/")
+def index():
+    return render_template("index.html")
 
 @app.get("/health")
 def health():
