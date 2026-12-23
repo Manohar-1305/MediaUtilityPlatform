@@ -792,6 +792,65 @@ def instagram_downloader_proxy(path):
         headers=headers
     )
 
+@app.route("/api/suggestions", methods=["POST"])
+def submit_suggestion():
+    data = request.get_json(silent=True) or {}
+
+    name = str(data.get("name", "")).strip()
+    email = str(data.get("email", "")).strip()
+    category = str(data.get("category", "")).strip()
+    suggestion = str(data.get("suggestion", "")).strip()
+
+    if not all([name, email, category, suggestion]):
+        return jsonify(error="All fields are required"), 400
+
+    if len(name) > 100 or len(email) > 255:
+        return jsonify(error="Name or email is too long"), 400
+
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        return jsonify(error="Enter a valid email address"), 400
+
+    if len(category) > 100 or len(suggestion) > 5000:
+        return jsonify(error="Category or suggestion is too long"), 400
+
+    connection = None
+
+    try:
+        connection = get_db_connection()
+
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS suggestions (
+                    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                    name VARCHAR(100) NOT NULL,
+                    email VARCHAR(255) NOT NULL,
+                    category VARCHAR(100) NOT NULL,
+                    suggestion TEXT NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            """)
+
+            cursor.execute("""
+                INSERT INTO suggestions
+                    (name, email, category, suggestion)
+                VALUES (%s, %s, %s, %s)
+            """, (name, email, category, suggestion))
+
+        connection.commit()
+
+        return jsonify(
+            success=True,
+            message="Your suggestion has been submitted successfully."
+        ), 201
+
+    except Exception:
+        app.logger.exception("Failed to save suggestion")
+        return jsonify(error="Unable to submit suggestion. Please try again."), 500
+
+    finally:
+        if connection:
+            connection.close()
+
 if __name__ == "__main__":
     app.run(
         host="0.0.0.0",
