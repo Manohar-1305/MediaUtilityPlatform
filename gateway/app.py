@@ -681,51 +681,13 @@ def pdf_combiner_legacy_proxy(path):
 def pdf_converter_page():
     return forward_request("pdf-converter")
 
+
 @app.route(
     "/pdf-converter/<path:path>",
     methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 )
 def pdf_converter_proxy(path):
     return forward_request("pdf-converter", path)
-@app.route("/pdf-converter/convert-file", methods=["POST"])
-def pdf_converter_route():
-    service_url = SERVICES["pdf-converter"].rstrip("/")
-
-    try:
-        files = {
-            name: (f.filename, f.stream, f.content_type)
-            for name, f in request.files.items()
-        }
-
-        response = requests.post(
-            f"{service_url}/convert-file",
-            files=files,
-            data=request.form,
-            timeout=240,
-        )
-
-        excluded = {
-            "content-encoding",
-            "content-length",
-            "transfer-encoding",
-            "connection",
-        }
-
-        headers = [
-            (k, v)
-            for k, v in response.headers.items()
-            if k.lower() not in excluded
-        ]
-
-        return Response(
-            response.content,
-            status=response.status_code,
-            headers=headers,
-        )
-
-    except requests.RequestException:
-        app.logger.exception("PDF converter service request failed")
-        return jsonify(error="PDF converter service is unavailable."), 502
 
 # faebook download
 @app.route("/facebook-downloader/", defaults={"path": ""}, methods=["GET", "POST"])
