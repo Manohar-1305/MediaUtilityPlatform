@@ -10,6 +10,14 @@ docker tag media-tools-gateway:v1 manoharshetty507/media-tools-gateway:v1
 # Push to Docker Hub
 docker push manoharshetty507/media-tools-gateway:v1
 
+# Check Suggestion
+docker exec -it media-tools-mysql mysql -u media_user -p media_tools
+
+Password: 
+CHANGE_THIS_PASSWORD
+
+SELECT * FROM suggestions ORDER BY created_at DESC;
+
 # Credentials
 Username: media_user
 Password: CHANGE_THIS_PASSWORD
