@@ -44,7 +44,7 @@ def cache_key(service, file_bytes, settings=None):
     # Normalize service name: word-to-pdf -> wordtopdf
     service_name = re.sub(r"[^a-z0-9]", "", service.lower())
 
-    return f"mediatools/{service_name}/{digest.hexdigest()}"
+    return f"media-tools/{service}/{digest.hexdigest()}"
 
 
 def cache_get(key):
