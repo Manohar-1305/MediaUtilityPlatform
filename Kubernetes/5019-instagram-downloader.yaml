@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: instagram-downloader
+  namespace: media-tools
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: instagram-downloader
+  template:
+    metadata:
+      labels:
+        app: instagram-downloader
+    spec:
+      containers:
+        - name: instagram-downloader
+          image: manoharshetty507/instagram-downloader:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 5019
+              protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: instagram-downloader
+  namespace: media-tools
+spec:
+  type: ClusterIP
+  selector:
+    app: instagram-downloader
+  ports:
+    - name: http
+      port: 5019
+      targetPort: http
+      protocol: TCP
