@@ -3,3 +3,5 @@ docker build -t video-subtitle:latest ./video-subtitle
 docker run -d --name video-subtitle --network media-tools-network -p 5010:5010 --restart unless-stopped video-subtitle:latest
 
 docker logs -f video-subtitle
+
+docker build -t video-subtitle:latest . && (docker rm -f video-subtitle 2>/dev/null || true) && docker run -d --name video-subtitle --network media-tools-network --env-file .env -e PORT=5010 -p 5010:5010 --restart unless-stopped video-subtitle:latest
