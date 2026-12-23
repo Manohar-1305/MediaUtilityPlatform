@@ -27,7 +27,7 @@ def cache_key(service, file_bytes, settings=None):
     digest.update(b"\0")
     digest.update(json.dumps(settings or {}, sort_keys=True).encode())
     prefix = f"media-tools:{service}:conversion:"
-    return prefix + digest.hexdigest()
+    return f"media-tools:{service}:conversion:" + digest.hexdigest()
 
 
 def cache_get(key):
