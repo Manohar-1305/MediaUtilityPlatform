@@ -26,6 +26,17 @@ from config import SERVICES
 from redis_cache_hooks import init_redis_cache
 
 init_redis_cache(app, "gateway")
+def get_db_connection():
+    return pymysql.connect(
+        host=os.getenv("DB_HOST", "media-mysql"),
+        port=int(os.getenv("DB_PORT", "3306")),
+        user=os.getenv("DB_USER", "media_user"),
+        password=os.getenv("DB_PASSWORD"),
+        database=os.getenv("DB_NAME", "media_tools"),
+        cursorclass=pymysql.cursors.DictCursor,
+        connect_timeout=10,
+        charset="utf8mb4",
+    )
 
 @app.before_request
 def log_request():
