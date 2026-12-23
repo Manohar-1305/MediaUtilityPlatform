@@ -103,7 +103,48 @@
 
     .about-section {
       width: 100%;
-      margin-bottom: 40px;
+      margin-bottom: 28px;
+      padding: clamp(22px, 3.5vw, 38px);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 20px;
+      background: linear-gradient(135deg, #172b43, #1b304b 55%, #17263d);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    .creator-section {
+      background: linear-gradient(135deg, #30294d, #263c5b 55%, #1c344c);
+      border-color: rgba(167, 139, 250, 0.3);
+    }
+
+    .tools-section {
+      background: linear-gradient(135deg, #123d3b, #164e63 55%, #193b57);
+      border-color: rgba(45, 212, 191, 0.3);
+    }
+
+    .social-section {
+      background: linear-gradient(135deg, #f8fafc, #e2e8f0 55%, #dbeafe);
+      border-color: rgba(148, 163, 184, 0.5);
+    }
+
+    .social-section h2,
+    .social-section p {
+      color: #172033;
+    }
+
+    .social-section a {
+      color: #111827 !important;
+      font-weight: 750;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .social-section a:hover {
+      color: #075985 !important;
+    }
+
+    .about-contact {
+      background: linear-gradient(135deg, #493521, #3b3441 55%, #203b4b);
+      border-color: rgba(251, 191, 36, 0.25);
     }
 
     .about-section h2 {
@@ -141,14 +182,32 @@
       border-top: 1px solid rgba(148, 163, 184, 0.25);
     }
 
-    .about-contact a:not(.about-home-button) {
+    .about-contact a.social-link {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      color: #000;
+      background: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      transition: background 0.2s ease;
+    }
+
+    .about-contact a.social-link:hover {
+      color: #000;
+      background: #e2e8f0;
+      text-decoration: underline;
+    }
+
+    .about-contact a:not(.about-home-button):not(.social-link) {
       color: #a5b4fc;
       font-weight: 700;
       text-decoration: none;
       overflow-wrap: anywhere;
     }
 
-    .about-contact a:not(.about-home-button):hover {
+    .about-contact a:not(.about-home-button):not(.social-link):hover {
       color: #c4b5fd;
       text-decoration: underline;
     }
@@ -200,7 +259,9 @@
       }
 
       .about-section {
-        margin-bottom: 32px;
+        margin-bottom: 22px;
+        padding: 22px 18px;
+        border-radius: 16px;
       }
 
       .about-section p {
@@ -268,22 +329,117 @@
     <a href="/" class="about-back">← Media Tools</a>
 
     <section class="about-intro">
-      <h1>About Media Tools</h1>
+      <h1>About the Creator</h1>
 
       <p>
-        Media Tools is an online platform created to make everyday media
-        processing and document management simpler, faster and more
-        convenient. The website brings together a collection of utilities
-        for audio, video, images and PDF documents, allowing users to perform
-        common file-related tasks from one place rather than switching
-        between multiple applications. Whether you need to trim a recording,
-        prepare a video for social media, combine documents or reduce an
-        image's file size, Media Tools provides a straightforward starting
-        point for completing these tasks.
+        Hello, I’m Manohar. I’m an engineer with a background in technical
+        training and DevOps. My professional interests span cloud infrastructure,
+        platform engineering, automation, containerisation and building reliable
+        systems. I enjoy understanding how technology works behind the scenes,
+        solving infrastructure problems and turning practical ideas into working
+        solutions. I also value knowledge sharing and creating learning resources
+        that help others develop their technical skills.
+      </p>
+
+      <h3>DevOps, Cloud and Infrastructure</h3>
+      <p>
+        My DevOps interests include designing and managing cloud infrastructure,
+        automating repetitive operational tasks and improving the way applications
+        are built, delivered and operated. I work with technologies and practices
+        across the DevOps lifecycle, including Linux administration, Git-based
+        workflows, Docker containers, Kubernetes orchestration and infrastructure
+        as code. I am particularly interested in building environments that are
+        repeatable, maintainable and easier to troubleshoot.
+      </p>
+
+      <h3>Automation and Infrastructure as Code</h3>
+      <p>
+        Automation is an important part of my approach to engineering. I use tools
+        such as Ansible and Terraform to automate configuration management and
+        infrastructure provisioning. Instead of relying on repeated manual steps,
+        the goal is to define tasks and infrastructure in a consistent way that
+        can be reviewed, reused and executed whenever required. I am interested
+        in applying automation to day-to-day operations, environment setup,
+        configuration changes and platform maintenance.
+      </p>
+
+      <h3>CI/CD and Software Delivery</h3>
+      <p>
+        I am interested in continuous integration and continuous delivery (CI/CD)
+        practices that help teams move application changes from source control
+        through build, test and deployment workflows. This includes understanding
+        pipeline design, build automation, artifact handling, deployment
+        strategies, release consistency and rollback considerations. My focus is
+        on making software delivery more repeatable and reducing avoidable manual
+        work between development and deployment.
+      </p>
+
+      <h3>Kubernetes and OpenShift</h3>
+      <p>
+        Container platforms are another major area of my technical interest.
+        I work with Kubernetes concepts such as clusters, nodes, workloads,
+        services, networking, storage, configuration and troubleshooting. I also
+        explore Red Hat OpenShift for enterprise container platform operations,
+        including cluster administration, application deployment, platform
+        configuration and day-two operations. I am especially interested in how
+        Kubernetes and OpenShift can provide a consistent foundation for running
+        and managing modern applications.
+      </p>
+
+      <h3>Monitoring and Operational Reliability</h3>
+      <p>
+        Building a system is only one part of the work; understanding its health
+        after deployment is equally important. I am interested in monitoring,
+        observability and troubleshooting using tools such as Prometheus and
+        Grafana. Metrics, dashboards and alerts help identify resource usage,
+        service availability and performance issues. I believe operational
+        visibility should be considered as part of the application and
+        infrastructure lifecycle rather than added only after a problem occurs.
+      </p>
+
+      <h3>Building and Sharing Practical Projects</h3>
+      <p>
+        Alongside infrastructure and platform engineering, I build practical
+        applications and labs to explore technologies in real scenarios. These
+        projects help connect concepts with implementation, from backend
+        development and service integration to container deployment and
+        operational workflows. I enjoy experimenting, documenting what I learn
+        and improving projects based on real usage and feedback.
+      </p>
+
+      <p>
+        I created and maintain Media Tools independently. This platform reflects
+        the same approach: identify a useful problem, build a straightforward
+        solution, keep improving it and make it accessible to others. I see it
+        as an ongoing project as well as an opportunity to apply engineering
+        practices outside traditional infrastructure work.
       </p>
     </section>
 
     <section class="about-section">
+      <h2>About Media Tools</h2>
+
+      <p>
+        Media Tools is an online platform designed to make common media
+        processing and document tasks simpler and more convenient. It brings
+        together utilities for audio, video, images and PDF documents in one
+        place, so you can complete everyday file-related tasks without
+        switching between multiple applications. Whether you need to trim an
+        audio recording, prepare a video for social media, combine documents
+        or reduce an image’s file size, the goal is to provide a clear and
+        straightforward way to get the job done.
+      </p>
+
+      <p>
+        The platform is developed and maintained as an independent project.
+        It continues to evolve with the aim of adding useful features,
+        improving existing tools and making the overall experience easier
+        for everyone. Suggestions and feedback from users help guide that
+        improvement.
+      </p>
+    </section>
+
+    <section class="about-section tools-section">
       <h2>Our Tools and Their Purpose</h2>
 
       <p>
@@ -519,6 +675,9 @@
       </p>
     </section>
 
+
+
+
     <section class="about-section about-contact">
       <h2>Contact Us and Share Your Suggestions</h2>
 
@@ -531,7 +690,7 @@
 
       <p>
         You can contact us directly at
-        <a href="mailto:tradingcontentdrive@gmail.com">tradingcontentdrive@gmail.com</a>.
+        <a href="mailto:manohar.shetty507@gmail.com">manohar.shetty507@gmail.com</a>.
         When reporting a technical issue, please mention the tool you were
         using and describe what happened. Details about the expected result
         and the actual result can help us understand the issue more clearly.
@@ -544,6 +703,22 @@
         the platform. We hope these utilities help you complete your
         everyday media and document tasks more efficiently. Your feedback
         can help us make the experience better for everyone.
+      </p>
+
+      <h3>Follow My Work</h3>
+      <p>
+        You may read my blogs and technical articles on
+        <a href="https://medium.com/@tradingcontentdrive" target="_blank" rel="noopener noreferrer" class="social-link">Medium</a>.
+      </p>
+      <p>
+        You may connect with me on
+        <a href="https://www.linkedin.com/in/manohar-shetty507/" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
+        to follow my professional updates.
+      </p>
+      <p>
+        You may also subscribe to my channel and follow my work on
+        <a href="https://www.youtube.com/@devops_tutorial" target="_blank" rel="noopener noreferrer" class="social-link">YouTube</a>,
+        where I share tutorials and technical content.
       </p>
 
       <a href="/" class="about-home-button">Explore Media Tools</a>
