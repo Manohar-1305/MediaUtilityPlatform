@@ -45,6 +45,7 @@ SHOW GRANTS;
 
 3. List all tables
 SHOW TABLES;
+SELECT * FROM users;
 
 
 4. Check all suggestions
