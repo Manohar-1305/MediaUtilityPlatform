@@ -1,4 +1,4 @@
-from redis_cache_hooks import init_redis_cache
+
 from redis_cache import cache_key, cache_get, cache_set
 
 import hashlib
@@ -16,7 +16,7 @@ from reportlab.pdfgen import canvas
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
-init_redis_cache(app, "image-to-pdf")
+
 
 MAX_UPLOAD_SIZE = 2 * 1024 * 1024 * 1024
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_SIZE
