@@ -8,12 +8,12 @@ import logging
 from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request, send_file
-from redis_cache_hooks import init_redis_cache
+
 
 logging.basicConfig(level=logging.INFO)
 
 app = Flask(__name__)
-init_redis_cache(app, "video-subtitle")
+
 
 MAX_VIDEO_SIZE = 100 * 1024 * 1024
 MAX_SUBTITLE_SIZE = 5 * 1024 * 1024
