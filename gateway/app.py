@@ -675,11 +675,18 @@ def pdf_combiner_legacy_proxy(path):
             "error": "PDF Combiner service is unavailable."
         }), 502
 
-# Pdf converter
+# PDF Converter
 @app.route("/pdf-converter", methods=["GET"])
 @app.route("/pdf-converter/", methods=["GET"])
 def pdf_converter_page():
-    return render_template("pdf-converter/index.html")
+    return forward_request("pdf-converter")
+
+@app.route(
+    "/pdf-converter/<path:path>",
+    methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+)
+def pdf_converter_proxy(path):
+    return forward_request("pdf-converter", path)
 @app.route("/pdf-converter/convert-file", methods=["POST"])
 def pdf_converter_route():
     service_url = SERVICES["pdf-converter"].rstrip("/")
